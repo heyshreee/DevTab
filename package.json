@@ -7,7 +7,7 @@
   "homepage": "https://makitdev.github.io/DevTab/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/makitdev/DevTab.git"
+    "url": "git+https://github.com/makitdev/DevTab.git"
   },
   "bugs": {
     "url": "https://github.com/makitdev/DevTab/issues"
