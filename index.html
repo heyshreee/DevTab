@@ -98,10 +98,29 @@ kbd{display:inline-block;min-width:1.7em;padding:0 5px;text-align:center;border:
 .key-hint{margin:0;color:var(--muted);font-size:11px;}
 .key-hint kbd{font-size:10px;}
 .section,.interlude{margin-top:112px;}
-.demo-video{display:block;width:100%;height:auto;background:#0d1117;border:1px solid var(--line);}
-.demo-video-desktop{aspect-ratio:16/9;}
-.demo-video-mobile{display:none;aspect-ratio:9/16;}
-.demo-formats{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:16px;font-size:13px;}
+#demo{scroll-margin-top:76px;}
+.carousel{margin-top:0;border:1px solid var(--line);border-radius:4px;background:var(--bg);overflow:hidden;}
+.carousel:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.carousel-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 12px;background:var(--surface);border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);}
+.carousel-meta{display:flex;align-items:center;gap:10px;min-width:0;}
+.carousel-title{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.carousel-count{font-variant-numeric:tabular-nums;white-space:nowrap;}
+.carousel-controls{display:flex;align-items:center;gap:6px;flex:none;}
+.carousel-btn{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 8px;background:var(--bg);border:1px solid var(--line);border-radius:3px;color:var(--text);font:inherit;font-size:12px;line-height:1;cursor:pointer;transition:border-color .12s,color .12s,background-color .12s;}
+.carousel-btn:hover{border-color:var(--accent);color:var(--accent);}
+.carousel-viewport{position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--bg);touch-action:pan-y;user-select:none;}
+.carousel-track{display:flex;height:100%;transition:transform .35s cubic-bezier(.22,1,.36,1);will-change:transform;}
+.carousel-slide{flex:0 0 100%;width:100%;height:100%;margin:0;background:var(--bg);}
+.carousel-slide img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.carousel-caption{margin:0;padding:10px 14px;background:var(--surface);border-top:1px solid var(--line);color:var(--text);font-size:12px;line-height:1.5;}
+.carousel-tabs{display:flex;gap:2px;overflow-x:auto;padding:0 10px;background:var(--surface);border-top:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) var(--surface);}
+.carousel-tab{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:9px 11px 8px;color:var(--muted);font:inherit;font-size:11px;cursor:pointer;white-space:nowrap;transition:color .12s,border-color .12s;}
+.carousel-tab:hover{color:var(--text);}
+.carousel-tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);}
+.carousel-dots{display:flex;align-items:center;gap:5px;padding:0 2px;}
+.carousel-dot{width:6px;height:6px;border-radius:50%;background:var(--line);border:0;padding:0;cursor:pointer;transition:background-color .12s,transform .12s;}
+.carousel-dot[aria-current="true"]{background:var(--accent);transform:scale(1.25);}
+.demo-note{margin:12px 0 0;color:var(--muted);font-size:12px;line-height:1.6;}
 .sec-head{display:flex;align-items:baseline;gap:var(--rail-gap);border-top:1px solid var(--line);padding-top:14px;margin-bottom:28px;}
 .sec-num{flex:0 0 var(--rail);color:var(--muted);font-size:12px;}
 .sec-head h2{margin:0;font-size:clamp(1.5rem,2.8vw,2rem);line-height:1.2;letter-spacing:-.02em;}
@@ -248,8 +267,11 @@ kbd{display:inline-block;min-width:1.7em;padding:0 5px;text-align:center;border:
 .hero-grid{grid-template-columns:1fr;gap:22px;margin-top:30px;}
 .margin-note{max-width:68ch;padding:12px 0 0;border-left:0;border-top:1px solid var(--line);}
 .section,.interlude{margin-top:72px;}
-.demo-video-desktop{display:none;}
-.demo-video-mobile{display:block;width:min(100%,360px);margin:0 auto;}
+.carousel-bar{padding:6px 10px;gap:8px;}
+.carousel-dots{display:none;}
+.carousel-btn{min-width:34px;height:30px;}
+.carousel-caption{padding:9px 12px;font-size:12px;}
+.carousel-tab{padding:9px 9px 8px;}
 .sec-head{gap:10px;}
 .sec-num{flex:0 0 auto;}
 .sec-body{margin-left:0;}
@@ -275,7 +297,9 @@ kbd{display:inline-block;min-width:1.7em;padding:0 5px;text-align:center;border:
 .site-foot{margin-top:72px;padding-bottom:32px;}
 input,textarea,select{font-size:16px !important;}
 }
-@media (max-width:520px){.ws-tabs{gap:0;padding:0 6px;}
+@media (max-width:520px){#demo{scroll-margin-top:104px;}
+.carousel-title{display:none;}
+.ws-tabs{gap:0;padding:0 6px;}
 .site-head{grid-template-columns:1fr auto 1fr;gap:10px;}
 .wordmark{grid-column:1;grid-row:1;}
 .brand-logo{grid-column:2;grid-row:1;}
@@ -288,6 +312,7 @@ input,textarea,select{font-size:16px !important;}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}
 *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+.carousel-track{transition:none !important;}
 .caret{animation:none !important;opacity:1;}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;}
@@ -358,17 +383,73 @@ input,textarea,select{font-size:16px !important;}
       <h2 id="demo-title">product demo</h2>
     </div>
     <div class="sec-body">
-      <video class="demo-video demo-video-desktop" controls playsinline preload="metadata" aria-label="DevTab product demo with captions, widescreen version">
-        <source src="media/DevTab__H.mp4" type="video/mp4">
-        Your browser does not support embedded video. <a href="media/DevTab__H.mp4">Watch the DevTab demo.</a>
-      </video>
-      <video class="demo-video demo-video-mobile" controls playsinline preload="metadata" aria-label="DevTab product demo with captions, vertical version">
-        <source src="media/DevTab_V.mp4" type="video/mp4">
-        Your browser does not support embedded video. <a href="media/DevTab_V.mp4">Watch the vertical DevTab demo.</a>
-      </video>
-      <div class="demo-formats" aria-label="Other video formats">
-        <a href="media/DevTab_V.mp4" download>Download vertical 9:16 version</a>
+      <div class="carousel" id="demo-carousel" role="region" aria-roledescription="carousel" aria-label="DevTab extension screenshots" tabindex="0">
+        <div class="carousel-bar">
+          <div class="carousel-meta">
+            <span class="carousel-title">~/screenshots/<span id="carousel-file">01-newtab.webp</span></span>
+            <span class="carousel-count" id="carousel-count" aria-live="polite">01 / 09</span>
+          </div>
+          <div class="carousel-controls">
+            <div class="carousel-dots" aria-hidden="true">
+              <button type="button" class="carousel-dot" data-slide-to="0" aria-current="true" tabindex="-1"></button>
+              <button type="button" class="carousel-dot" data-slide-to="1" tabindex="-1"></button>
+              <button type="button" class="carousel-dot" data-slide-to="2" tabindex="-1"></button>
+              <button type="button" class="carousel-dot" data-slide-to="3" tabindex="-1"></button>
+              <button type="button" class="carousel-dot" data-slide-to="4" tabindex="-1"></button>
+              <button type="button" class="carousel-dot" data-slide-to="5" tabindex="-1"></button>
+              <button type="button" class="carousel-dot" data-slide-to="6" tabindex="-1"></button>
+              <button type="button" class="carousel-dot" data-slide-to="7" tabindex="-1"></button>
+              <button type="button" class="carousel-dot" data-slide-to="8" tabindex="-1"></button>
+            </div>
+            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Previous screenshot">&larr;</button>
+            <button type="button" class="carousel-btn" id="carousel-next" aria-label="Next screenshot">&rarr;</button>
+          </div>
+        </div>
+        <div class="carousel-viewport" id="carousel-viewport">
+          <div class="carousel-track" id="carousel-track">
+            <figure class="carousel-slide" data-file="01-newtab.webp" data-caption="Main new tab view (github theme): command prompt, numbered pinned shortcuts, focus timer, and grouped links." aria-roledescription="slide" aria-label="1 of 9" aria-hidden="false">
+              <img src="media/screenshots/01-newtab.webp" width="1280" height="720" loading="eager" decoding="async" alt="DevTab main new tab screen showing the command prompt, pinned links numbered 1 to 3, active focus timer, and six grouped link sections in the github theme">
+            </figure>
+            <figure class="carousel-slide" data-file="02-prompt.webp" data-caption="Command prompt fuzzy search and autocomplete dropdown showing matching links and a site-search fallback." aria-roledescription="slide" aria-label="2 of 9" aria-hidden="true">
+              <img src="media/screenshots/02-prompt.webp" width="1280" height="720" loading="lazy" decoding="async" alt="DevTab command prompt with query 'sh' open, displaying fuzzy-matched links Shodan, crt.sh, Censys, GTFOBins, and a Google search option">
+            </figure>
+            <figure class="carousel-slide" data-file="03-workspace-tools.webp" data-caption="Workspace tools tab: offline Base64 encoder, JWT header/payload decoder, and MD5/SHA hash generator." aria-roledescription="slide" aria-label="3 of 9" aria-hidden="true">
+              <img src="media/screenshots/03-workspace-tools.webp" width="1280" height="720" loading="lazy" decoding="async" alt="DevTab workspace tools tab showing Base64 encode output, decoded JWT header and payload with timestamps, and MD5, SHA-1, SHA-256, and SHA-512 hashes">
+            </figure>
+            <figure class="carousel-slide" data-file="04-workspace-notes.webp" data-caption="Workspace notes tab: autosaved local scratchpad stored in chrome.storage.local." aria-roledescription="slide" aria-label="4 of 9" aria-hidden="true">
+              <img src="media/screenshots/04-workspace-notes.webp" width="1280" height="720" loading="lazy" decoding="async" alt="DevTab workspace notes tab showing a local markdown scratchpad with saved status">
+            </figure>
+            <figure class="carousel-slide" data-file="05-workspace-snippets.webp" data-caption="Workspace snippets tab: saved commands and templates with one-click copy, edit, and delete." aria-roledescription="slide" aria-label="5 of 9" aria-hidden="true">
+              <img src="media/screenshots/05-workspace-snippets.webp" width="1280" height="720" loading="lazy" decoding="async" alt="DevTab workspace snippets tab listing saved shell and checksum commands with copy, edit, and delete actions">
+            </figure>
+            <figure class="carousel-slide" data-file="06-workspace-targets.webp" data-caption="Workspace targets tab: status tracker for authorized programs using todo, testing, reported, and done states." aria-roledescription="slide" aria-label="6 of 9" aria-hidden="true">
+              <img src="media/screenshots/06-workspace-targets.webp" width="1280" height="720" loading="lazy" decoding="async" alt="DevTab workspace targets tab showing synthetic example targets across testing, reported, todo, and done statuses with notes">
+            </figure>
+            <figure class="carousel-slide" data-file="07-workspace-ports.webp" data-caption="Workspace ports tab: monitor saved localhost dev servers with live up/down status indicators." aria-roledescription="slide" aria-label="7 of 9" aria-hidden="true">
+              <img src="media/screenshots/07-workspace-ports.webp" width="1280" height="720" loading="lazy" decoding="async" alt="DevTab workspace ports tab showing localhost ports 3000, 5173, and 8080 as up and port 5432 as down">
+            </figure>
+            <figure class="carousel-slide" data-file="08-workspace-timer.webp" data-caption="Workspace timer tab: configurable focus and break countdown rendered directly in the new tab." aria-roledescription="slide" aria-label="8 of 9" aria-hidden="true">
+              <img src="media/screenshots/08-workspace-timer.webp" width="1280" height="720" loading="lazy" decoding="async" alt="DevTab workspace timer tab showing a running focus countdown at 24:14 with start focus, start break, and stop buttons">
+            </figure>
+            <figure class="carousel-slide" data-file="09-themes.webp" data-caption="All six built-in themes captured from the extension: github, matrix, dracula, nord, amber, and cyber." aria-roledescription="slide" aria-label="9 of 9" aria-hidden="true">
+              <img src="media/screenshots/09-themes.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Side-by-side comparison grid of all six DevTab extension themes: github, matrix, dracula, nord, amber, and cyber">
+            </figure>
+          </div>
+        </div>
+        <p class="carousel-caption" id="carousel-caption" aria-live="polite">Main new tab view (github theme): command prompt, numbered pinned shortcuts, focus timer, and grouped links.</p>
+        <div class="carousel-tabs" role="tablist" aria-label="Choose a screenshot">
+          <button type="button" class="carousel-tab" role="tab" aria-selected="true" data-slide-to="0" tabindex="0">new tab</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" data-slide-to="1" tabindex="-1">prompt</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" data-slide-to="2" tabindex="-1">tools</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" data-slide-to="3" tabindex="-1">notes</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" data-slide-to="4" tabindex="-1">snippets</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" data-slide-to="5" tabindex="-1">targets</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" data-slide-to="6" tabindex="-1">ports</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" data-slide-to="7" tabindex="-1">timer</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" data-slide-to="8" tabindex="-1">themes</button>
+        </div>
       </div>
+      <p class="demo-note">Captured directly from the DevTab Chrome extension using synthetic sample data. Swipe, use arrows, or pick a tab.</p>
     </div>
   </section>
 
@@ -1113,6 +1194,97 @@ test/           node:test suite</code></pre>
       }
     });
   });
+
+  var carousel = document.getElementById("demo-carousel");
+  if (carousel) {
+    var cTrack = document.getElementById("carousel-track");
+    var cViewport = document.getElementById("carousel-viewport");
+    var cSlides = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-slide"));
+    var cTabs = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-tab"));
+    var cDots = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-dot"));
+    var cFile = document.getElementById("carousel-file");
+    var cCount = document.getElementById("carousel-count");
+    var cCaption = document.getElementById("carousel-caption");
+    var cPrev = document.getElementById("carousel-prev");
+    var cNext = document.getElementById("carousel-next");
+    var cTotal = cSlides.length;
+    var cIndex = 0;
+
+    function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+    function goToSlide(next, focusTab) {
+      cIndex = ((next % cTotal) + cTotal) % cTotal;
+      cTrack.style.transform = "translateX(-" + (cIndex * 100) + "%)";
+      cSlides.forEach(function (slide, i) {
+        slide.setAttribute("aria-hidden", String(i !== cIndex));
+      });
+      cTabs.forEach(function (tab, i) {
+        var on = i === cIndex;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (on && focusTab) tab.focus();
+      });
+      cDots.forEach(function (dot, i) {
+        if (i === cIndex) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      var active = cSlides[cIndex];
+      if (cFile) cFile.textContent = active.getAttribute("data-file") || "";
+      if (cCount) cCount.textContent = pad2(cIndex + 1) + " / " + pad2(cTotal);
+      if (cCaption) cCaption.textContent = active.getAttribute("data-caption") || "";
+    }
+
+    if (cPrev) cPrev.addEventListener("click", function () { goToSlide(cIndex - 1, false); });
+    if (cNext) cNext.addEventListener("click", function () { goToSlide(cIndex + 1, false); });
+    cTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        goToSlide(Number(tab.getAttribute("data-slide-to")), false);
+      });
+    });
+    cDots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        goToSlide(Number(dot.getAttribute("data-slide-to")), false);
+      });
+    });
+
+    carousel.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); goToSlide(cIndex + 1, false); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); goToSlide(cIndex - 1, false); }
+      else if (e.key === "Home") { e.preventDefault(); goToSlide(0, false); }
+      else if (e.key === "End") { e.preventDefault(); goToSlide(cTotal - 1, false); }
+    });
+
+    if (cViewport) {
+      var dragStartX = null;
+      var dragStartY = null;
+      var dragPointerId = null;
+
+      function resetDrag() {
+        dragStartX = null;
+        dragStartY = null;
+        dragPointerId = null;
+      }
+
+      cViewport.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        dragPointerId = e.pointerId;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+      });
+      cViewport.addEventListener("pointerup", function (e) {
+        if (dragPointerId !== e.pointerId || dragStartX === null) return;
+        var dx = e.clientX - dragStartX;
+        var dy = e.clientY - dragStartY;
+        resetDrag();
+        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          goToSlide(dx < 0 ? cIndex + 1 : cIndex - 1, false);
+        }
+      });
+      cViewport.addEventListener("pointercancel", resetDrag);
+    }
+
+    goToSlide(0, false);
+  }
 
   setTheme(root.getAttribute("data-theme") || "github");
   updateCaret();
