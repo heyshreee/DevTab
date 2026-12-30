@@ -13,16 +13,18 @@ jobs:
   release:
     name: Build and publish
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           registry-url: "https://npm.pkg.github.com"
           scope: "@makitdev"
+          package-manager-cache: false
 
       - name: Run unit tests
         run: npm test
@@ -51,12 +53,35 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "$GITHUB_REF_NAME" "devtab-$GITHUB_REF_NAME.zip" --clobber 2>/dev/null || \
-          gh release create "$GITHUB_REF_NAME" "devtab-$GITHUB_REF_NAME.zip" \
-            --title "DevTab $GITHUB_REF_NAME" \
-            --generate-notes || true
+          set +e
+          view_out="$(gh release view "$GITHUB_REF_NAME" 2>&1)"
+          view_rc=$?
+          set -e
+          if [ "$view_rc" -eq 0 ]; then
+            gh release upload "$GITHUB_REF_NAME" "devtab-$GITHUB_REF_NAME.zip" --clobber
+          elif echo "$view_out" | grep -qi "release not found"; then
+            gh release create "$GITHUB_REF_NAME" "devtab-$GITHUB_REF_NAME.zip" \
+              --title "DevTab $GITHUB_REF_NAME" \
+              --generate-notes
+          else
+            echo "$view_out" >&2
+            exit 1
+          fi
 
       - name: Publish to GitHub Packages
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm publish || echo "Package already published"
+        run: |
+          pkg="$(node -p "const p = require('./package.json'); p.name + '@' + p.version")"
+          set +e
+          view_out="$(npm view "$pkg" version 2>&1)"
+          view_rc=$?
+          set -e
+          if [ "$view_rc" -eq 0 ]; then
+            echo "$pkg is already published ($view_out)"
+          elif echo "$view_out" | grep -qiE "E404|404 Not Found"; then
+            npm publish
+          else
+            echo "$view_out" >&2
+            exit 1
+          fi
