@@ -8,6 +8,8 @@ All notable changes to DevTab are documented here. The format is based on
 
 ### Added
 
+- Dedicated `changelog.html` page and navbar link on the DevTab website
+  (`gh-pages`), matching the landing page themes and layout.
 - OpenSpec baseline specifications covering core app, command prompt, workspace,
   grouped links, themes, local storage, import/export, security, browser
   integration, release management, website deployment, and the demo screenshot
