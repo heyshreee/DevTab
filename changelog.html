@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-theme="github">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog - DevTab</title>
+<meta name="description" content="Release history and notable changes for DevTab, an open-source terminal-style new tab extension for Chrome.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTab">
+<meta property="og:title" content="Changelog - DevTab">
+<meta property="og:description" content="All notable changes, releases, and updates for DevTab.">
+<meta property="og:url" content="https://makitdev.github.io/DevTab/changelog.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d1117'/%3E%3Cpath d='M4 4l6 4-6 4' stroke='%233fb950' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("devtab-theme");
+    if (["github", "matrix", "dracula", "nord", "amber", "cyber"].indexOf(t) !== -1) {
+      document.documentElement.setAttribute("data-theme", t);
+    }
+  } catch (e) {}
+})();
+</script>
+<style>:root,[data-theme="github"]{--bg:#0d1117;--surface:#161b22;--line:#30363d;--text:#c9d1d9;--muted:#8b949e;--accent:#3fb950;--danger:#f85149;--warning:#d29922;--on-accent:#0d1117;}
+[data-theme="matrix"]{--bg:#030a05;--surface:#07130b;--line:#12361c;--text:#9cf5ae;--muted:#6fbf82;--accent:#00ff41;--danger:#ff5c5c;--warning:#ffd166;--on-accent:#030a05;}
+[data-theme="dracula"]{--bg:#282a36;--surface:#303341;--line:#44475a;--text:#f8f8f2;--muted:#b0b8dc;--accent:#50fa7b;--danger:#ff6e6e;--warning:#f1fa8c;--on-accent:#282a36;}
+[data-theme="nord"]{--bg:#2e3440;--surface:#3b4252;--line:#4c566a;--text:#e5e9f0;--muted:#aeb8cc;--accent:#88c0d0;--danger:#e6a48f;--warning:#ebcb8b;--on-accent:#2e3440;}
+[data-theme="amber"]{--bg:#100b02;--surface:#191105;--line:#3a2a0a;--text:#ffcf70;--muted:#c99a3e;--accent:#ffb000;--danger:#ff7a55;--warning:#ffd166;--on-accent:#100b02;}
+[data-theme="cyber"]{--bg:#05080f;--surface:#0a101c;--line:#1b2a44;--text:#d8f3ff;--muted:#8fb3c7;--accent:#00f0ff;--danger:#ff6b87;--warning:#ffd166;--on-accent:#05080f;}
+*,*::before,*::after{box-sizing:border-box;}
+html{color-scheme:dark;}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.65 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;-webkit-text-size-adjust:100%;}
+::selection{background:var(--accent);color:var(--bg);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
+a:hover{text-decoration-thickness:2px;}
+p{margin:0 0 16px;}
+p:last-child{margin-bottom:0;}
+h1,h2,h3{font-weight:600;}
+code{font-family:inherit;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:1px 5px;color:var(--text);font-size:.92em;}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:8px 12px;color:var(--text);text-decoration:none;}
+.skip:focus{top:16px;}
+.page{max-width:1120px;margin:0 auto;padding:0 32px;--rail:64px;--rail-gap:24px;}
+.site-head{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;padding:14px 0;background:var(--bg);}
+.wordmark{grid-column:1;color:var(--text);font-size:15px;font-weight:600;text-decoration:none;letter-spacing:.01em;white-space:nowrap;}
+.wordmark:hover{text-decoration:underline;text-underline-offset:4px;}
+.brand-logo{grid-column:2;justify-self:center;display:block;line-height:0;}
+.brand-logo img{width:28px;height:28px;border-radius:7px;}
+.site-nav{grid-column:3;justify-self:end;display:flex;align-items:center;gap:18px;font-size:13px;}
+.site-nav a{color:var(--muted);text-decoration:none;}
+.site-nav a:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px;}
+.site-nav a[aria-current="page"]{color:var(--accent);}
+.site-nav .github-star{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid var(--line);border-radius:4px;color:var(--text);}
+.github-star svg{width:14px;height:14px;fill:currentColor;}
+.star-count{padding-left:6px;border-left:1px solid var(--line);font-variant-numeric:tabular-nums;}
+.hero{padding:64px 0 48px;}
+.hero h1{margin:0 0 14px;font-size:clamp(1.75rem,4.4vw,2.75rem);line-height:1.12;letter-spacing:-.02em;}
+.lede{max-width:68ch;margin:0;color:var(--text);font-size:clamp(1rem,1.5vw,1.1rem);line-height:1.6;}
+.meta-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:20px;font-size:12px;color:var(--muted);}
+.meta-links a{color:var(--accent);}
+.release{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px 36px;align-items:start;}
+.release-meta{position:sticky;top:76px;}
+.release-tag{display:inline-flex;align-items:center;gap:8px;font-size:1.15rem;font-weight:600;color:var(--text);text-decoration:none;}
+.release-tag:hover{color:var(--accent);}
+.release-badge{display:inline-block;padding:2px 7px;border:1px solid var(--line);border-radius:3px;background:var(--surface);color:var(--muted);font-size:11px;font-weight:400;}
+.release-badge.unreleased{border-color:var(--warning);color:var(--warning);}
+.release-badge.latest{border-color:var(--accent);color:var(--accent);}
+.release-date{display:block;margin-top:6px;color:var(--muted);font-size:12px;}
+.release-compare{display:inline-block;margin-top:10px;font-size:12px;}
+.release-body{min-width:0;}
+.change-group{margin:0 0 28px;}
+.change-group:last-child{margin-bottom:0;}
+.change-group h3{margin:0 0 12px;display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.change-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;}
+.change-dot.changed{background:var(--warning);}
+.change-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--surface);}
+.change-list li{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.65;overflow-wrap:anywhere;}
+.change-list li:last-child{border-bottom:0;}
+.site-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:20px 32px;margin-top:96px;padding:28px 0 44px;border-top:1px solid var(--line);}
+.foot-brand{font-size:18px;font-weight:600;}
+.foot-version{margin-left:8px;color:var(--muted);font-size:12px;font-weight:400;}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;}
+.foot-links a{color:var(--muted);text-decoration:none;}
+.foot-links a:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px;}
+@media (max-width:760px){.page{padding:0 18px;--rail:0px;--rail-gap:10px;}
+.site-head{padding:10px 0;gap:16px;}
+.site-nav{gap:14px;}
+.hero{padding:40px 0 32px;}
+.release{margin-top:40px;grid-template-columns:1fr;gap:16px;}
+.release-meta{position:static;}
+.site-foot{margin-top:64px;padding-bottom:32px;}
+}
+@media (max-width:520px){.site-head{grid-template-columns:1fr auto 1fr;gap:10px;}
+.wordmark{grid-column:1;grid-row:1;}
+.brand-logo{grid-column:2;grid-row:1;}
+.site-nav{grid-column:1 / -1;grid-row:2;justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;}
+.change-list li{padding:11px 13px;font-size:13px;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">skip to content</a>
+<div class="page">
+<header class="site-head">
+  <a class="wordmark" href="index.html">devtab</a>
+  <a class="brand-logo" href="index.html" aria-label="DevTab home"><img src="icons/icon32.png" alt="" aria-hidden="true"></a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html#demo">Demo</a>
+    <a href="changelog.html" aria-current="page">Changelog</a>
+    <a href="https://github.com/makitdev/DevTab">GitHub</a>
+    <a class="github-star" href="https://github.com/makitdev/DevTab" aria-label="Star DevTab on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .75a.75.75 0 0 1 .673.418l1.94 3.93 4.337.63a.75.75 0 0 1 .416 1.28l-3.138 3.058.741 4.319a.75.75 0 0 1-1.088.79L8 13.136l-3.881 2.04a.75.75 0 0 1-1.088-.79l.741-4.32L.634 7.01a.75.75 0 0 1 .416-1.28l4.337-.63 1.94-3.93A.75.75 0 0 1 8 .75Z"/></svg>
+      <span>Star</span>
+      <span class="star-count" id="star-count" aria-live="polite">…</span>
+    </a>
+    <a href="index.html#install">Install</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="changelog-title">
+    <h1 id="changelog-title">Changelog</h1>
+    <p class="lede">All notable changes to DevTab. Format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a> and <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+    <p class="meta-links">
+      <a href="https://github.com/makitdev/DevTab/blob/main/CHANGELOG.md">View CHANGELOG.md on GitHub</a>
+      <a href="https://github.com/makitdev/DevTab/releases">GitHub Releases</a>
+      <a href="index.html">&larr; Back to home</a>
+    </p>
+  </section>
+
+  <section class="release" id="unreleased" aria-labelledby="unreleased-heading">
+    <div class="release-meta">
+      <a class="release-tag" id="unreleased-heading" href="#unreleased">Unreleased</a>
+      <div><span class="release-badge unreleased">in progress</span></div>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/compare/v1.0.0...HEAD">Compare v1.0.0...HEAD &rarr;</a>
+    </div>
+    <div class="release-body">
+      <div class="change-group">
+        <h3><span class="change-dot" aria-hidden="true"></span>Added</h3>
+        <ul class="change-list">
+          <li>Added this dedicated <code>changelog.html</code> page and navbar link to the DevTab website (<code>gh-pages</code>).</li>
+          <li>OpenSpec baseline specifications covering core app, command prompt, workspace, grouped links, themes, local storage, import/export, security, browser integration, release management, website deployment, and the demo screenshot carousel (<code>openspec/</code>).</li>
+          <li>Project website and live demo links (<code>https://makitdev.github.io/DevTab/</code>) added to <code>manifest.json</code>, <code>README.md</code>, dialogs, prompt commands, and issue templates.</li>
+          <li>Community files: contributing guide, code of conduct, security policy, changelog, and issue/pull request templates.</li>
+          <li>GitHub Actions CI for tests and manifest validation, plus a tagged release workflow that builds and attaches the extension zip.</li>
+        </ul>
+      </div>
+      <div class="change-group">
+        <h3><span class="change-dot changed" aria-hidden="true"></span>Changed</h3>
+        <ul class="change-list">
+          <li>Landing page (<code>gh-pages</code>) <code>#demo</code> section now replaces MP4 demo videos with an accessible, responsive sliding screenshot carousel covering the main new tab, command prompt, all workspace tabs, and all six themes.</li>
+          <li>Landing page screenshot carousel now auto-slides every 4.5 seconds with a pause/play toggle, automatic pause on hover, focus, or hidden tabs, timer reset on manual navigation, and <code>prefers-reduced-motion</code> support.</li>
+          <li>Deleting a group now asks for confirmation and shows the group name and link count.</li>
+          <li>README expanded with badges, structured overview tables, product demo links, and an optimized local animated demo GIF.</li>
+          <li>Upgraded GitHub Actions workflows (<code>ci.yml</code>, <code>release.yml</code>, <code>publish-package.yml</code>) to <code>actions/checkout@v7</code>, <code>actions/setup-node@v7</code>, and Node 24 with <code>package-manager-cache: false</code> and 10-minute job timeouts, and added <code>workflow_dispatch</code> to CI.</li>
+          <li>Hardened release and GitHub Packages publish workflows to check existing releases and published versions explicitly instead of suppressing errors, and normalized <code>repository.url</code> in <code>package.json</code> to <code>git+https://</code>.</li>
+          <li>Updated <code>.gitignore</code> to ignore <code>.agents/</code> and <code>/brag-output-*/</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="release" id="v1-0-0" aria-labelledby="v1-0-0-heading">
+    <div class="release-meta">
+      <a class="release-tag" id="v1-0-0-heading" href="#v1-0-0">1.0.0</a>
+      <div><span class="release-badge latest">latest release</span></div>
+      <span class="release-date">2026-11-09</span>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/releases/tag/v1.0.0">Release v1.0.0 &rarr;</a>
+    </div>
+    <div class="release-body">
+      <div class="change-group">
+        <h3><span class="change-dot" aria-hidden="true"></span>Added</h3>
+        <ul class="change-list">
+          <li>Terminal-style new tab page for Chrome (Manifest V3), no build step and no dependencies.</li>
+          <li>Command prompt with fuzzy link search, Tab completion, and site shortcuts.</li>
+          <li>Unlimited grouped links with drag-to-reorder, pinning, and right-click actions.</li>
+          <li>Workspace tools: Base64/URL/hex/HTML-entity encoding, JWT decoding, MD5/SHA hashing, timestamp conversion, JSON formatting, regex testing, and random string generation.</li>
+          <li>Notes, snippets, targets, localhost ports, and a focus timer.</li>
+          <li>Six themes (<code>github</code>, <code>matrix</code>, <code>dracula</code>, <code>nord</code>, <code>amber</code>, <code>cyber</code>), JSON export/import, and Chrome top-sites import.</li>
+          <li>Local-only storage in <code>chrome.storage.local</code>; no network requests or analytics.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <span class="foot-brand">devtab <span class="foot-version">v1.0.0</span></span>
+  <nav class="foot-links" aria-label="Project">
+    <a href="https://github.com/makitdev/DevTab/blob/main/LICENSE">Apache-2.0</a>
+    <a href="https://github.com/makitdev/DevTab">GitHub</a>
+    <a href="https://github.com/makitdev/DevTab/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>
+    <a href="changelog.html">Changelog</a>
+  </nav>
+</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var bg = getComputedStyle(root).getPropertyValue("--bg").trim();
+  if (bg && themeMeta) themeMeta.setAttribute("content", bg);
+
+  var starCount = document.getElementById("star-count");
+  var starLink = document.querySelector(".github-star");
+  var starCountRequest = null;
+
+  function updateStarCount() {
+    if (!starCount || !starLink || starCountRequest || document.visibilityState !== "visible") return;
+    starCountRequest = fetch("https://api.github.com/repos/makitdev/DevTab", {
+      cache: "no-store",
+      headers: { Accept: "application/vnd.github+json" }
+    })
+    .then(function (response) {
+      if (!response.ok) throw new Error("GitHub API returned " + response.status);
+      return response.json();
+    })
+    .then(function (repo) {
+      if (!Number.isSafeInteger(repo.stargazers_count) || repo.stargazers_count < 0) {
+        throw new Error("GitHub API returned an invalid star count");
+      }
+      var formattedCount = repo.stargazers_count.toLocaleString();
+      starCount.textContent = formattedCount;
+      starCount.title = "";
+      starLink.setAttribute("aria-label", "Star DevTab on GitHub (" + formattedCount + " stars)");
+    })
+    .catch(function (error) {
+      if (starCount.textContent === "…") {
+        starCount.textContent = "unavailable";
+        starLink.setAttribute("aria-label", "Star DevTab on GitHub (count unavailable)");
+      }
+      starCount.title = "Star count couldn't be refreshed; it may be outdated.";
+      console.error("Unable to load the DevTab GitHub star count.", error);
+    })
+    .then(function () {
+      starCountRequest = null;
+    });
+  }
+
+  updateStarCount();
+  window.setInterval(updateStarCount, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") updateStarCount();
+  });
+})();
+</script>
+</body>
+</html>
