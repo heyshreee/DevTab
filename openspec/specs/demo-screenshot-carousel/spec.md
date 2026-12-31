@@ -32,7 +32,11 @@ Captured screenshots SHALL contain only synthetic example data with no personal 
 - **THEN** every icon, label, and text element renders cleanly with zero broken images and no private or sensitive user data
 
 ### Requirement: Sliding navigation controls and slide indicators
-The carousel SHALL render a horizontal sliding track that moves between slides smoothly and SHALL provide previous/next controls, clickable slide selector indicators labeled by view, a live slide caption, and a numeric slide counter (e.g., `1 / 9`). Navigation SHALL wrap cleanly from the last slide to the first and from the first slide to the last. Auto-advance MUST be disabled so visitors can inspect terminal text without interruption.
+The carousel SHALL render a horizontal sliding track that moves between slides smoothly and SHALL provide previous/next controls, a pause/play toggle for automatic sliding, clickable slide selector indicators labeled by view, a live slide caption, and a numeric slide counter (e.g., `1 / 9`). Navigation SHALL wrap cleanly from the last slide to the first and from the first slide to the last. The carousel SHALL auto-advance every 4.5 seconds by default, pause automatically on pointer hover, keyboard focus inside the carousel, or when the page is hidden, reset the interval on manual navigation, suppress live-region announcements while auto-playing (`aria-live="off"`), and start paused when `prefers-reduced-motion: reduce` is enabled.
+
+#### Scenario: Advancing automatically with pause support
+- **WHEN** the page loads with reduced motion disabled and the visitor is not hovering, focusing, or manually pausing the carousel
+- **THEN** the carousel advances automatically to the next slide every 4.5 seconds, wraps cleanly from the last slide to the first, and pauses when the visitor clicks Pause, hovers the carousel, moves focus inside it, or hides the tab
 
 #### Scenario: Advancing with next and previous buttons
 - **WHEN** the visitor is on slide 1 and activates the Next control

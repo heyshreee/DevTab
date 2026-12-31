@@ -6,18 +6,37 @@ All notable changes to DevTab are documented here. The format is based on
 
 ## [Unreleased]
 
-### Changed
-
-- Deleting a group now asks for confirmation and shows the group name and link count.
-- README product demo now embeds a local animated GIF.
-
 ### Added
 
+- OpenSpec baseline specifications covering core app, command prompt, workspace,
+  grouped links, themes, local storage, import/export, security, browser
+  integration, release management, website deployment, and the demo screenshot
+  carousel (`openspec/`).
 - Project website and live demo links (`https://makitdev.github.io/DevTab/`) added to `manifest.json`, `README.md`, dialogs, prompt commands, and issue templates.
 - Community files: contributing guide, code of conduct, security policy, changelog,
   and issue/pull request templates.
 - GitHub Actions CI for tests and manifest validation, plus a tagged release
   workflow that builds and attaches the extension zip.
+
+### Changed
+
+- Landing page (`gh-pages`) `#demo` section now replaces MP4 demo videos with an
+  accessible, responsive sliding screenshot carousel covering the main new tab,
+  command prompt, all workspace tabs, and all six themes.
+- Landing page screenshot carousel now auto-slides every 4.5 seconds with a
+  pause/play toggle, automatic pause on hover, focus, or hidden tabs, timer
+  reset on manual navigation, and `prefers-reduced-motion` support.
+- Deleting a group now asks for confirmation and shows the group name and link count.
+- README expanded with badges, structured overview tables, product demo links,
+  and an optimized local animated demo GIF.
+- Upgraded GitHub Actions workflows (`ci.yml`, `release.yml`,
+  `publish-package.yml`) to `actions/checkout@v7`, `actions/setup-node@v7`, and
+  Node 24 with `package-manager-cache: false` and 10-minute job timeouts, and
+  added `workflow_dispatch` to CI.
+- Hardened release and GitHub Packages publish workflows to check existing
+  releases and published versions explicitly instead of suppressing errors, and
+  normalized `repository.url` in `package.json` to `git+https://`.
+- Updated `.gitignore` to ignore `.agents/` and `/brag-output-*/`.
 
 ## [1.0.0] - 2026-11-09
 
